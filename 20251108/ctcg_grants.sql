@@ -1,0 +1,29 @@
+/*CREATE USER [ctcg-adf-prod] FROM EXTERNAL PROVIDER
+alter role db_ddladmin add member [ctcg-adf-prod];
+
+create user [AZ-AS-GRP-EX-P-SEQ02947-Readers] for external provider
+alter role db_ddladmin add member [AZ-AS-GRP-EX-P-SEQ02947-Readers]
+
+GRANT CREATE TABLE TO [ctcg-adf-prod];
+
+GRANT EXECUTE ON SCHEMA::config  TO [ctcg-adf-prod];
+GRANT EXECUTE ON SCHEMA::rfnc  TO [ctcg-adf-prod];
+GRANT EXECUTE ON SCHEMA::ingestion_log TO [ctcg-adf-prod];
+
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::config TO [ctcg-adf-prod];
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::config TO [AZ-AS-GRP-EX-P-SEQ02947-Readers];
+
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::alog TO [ctcg-adf-prod];
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::alog TO [AZ-AS-GRP-EX-P-SEQ02947-Readers];
+
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::ingestion_log TO [ctcg-adf-prod];
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::ingestion_log TO [AZ-AS-GRP-EX-P-SEQ02947-Readers];
+
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::mstr TO [ctcg-adf-prod];
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::mstr TO [AZ-AS-GRP-EX-P-SEQ02947-Readers];
+
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::rfnc TO [ctcg-adf-prod];
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::rfnc TO [AZ-AS-GRP-EX-P-SEQ02947-Readers];
+
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::temp_dump TO [ctcg-adf-prod];
+GRANT SELECT,UPDATE,INSERT,DELETE ON SCHEMA::temp_dump TO [AZ-AS-GRP-EX-P-SEQ02947-Readers];*/

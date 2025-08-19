@@ -1,0 +1,253 @@
+base64(concat('
+<!DOCTYPE html>
+
+<html>
+<head>
+<title>Process Tables Viewer</title>
+<style>
+	table {
+		border-collapse: collapse;
+		width: 100%;
+		margin-bottom: 20px;
+	}
+	th, td {
+		border: 1px solid #ccc;
+		padding: 8px;
+		text-align: left;
+	}
+	th {
+		background-color: #007BFF;
+		color: white;
+	}
+	select {
+		margin-right: 10px;
+	}
+    body {
+        font-family: ''Segoe UI'', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f9f9f9;
+        color: #333;
+        margin: 20px;
+    }
+    h2 {
+        color: #2c3e50;
+        border-bottom: 2px solid #3498db;
+        padding-bottom: 5px;
+    }
+    .filters {
+        background-color: #ffffff;
+        padding: 15px 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        margin-bottom: 20px;
+    }
+    .filters label {
+        margin-right: 10px;
+        font-weight: 600;
+    }
+    .filters select {
+        margin-right: 20px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        border: 1px solid #ccc;
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: #ffffff;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    th, td {
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+    th {
+        background-color: #3498db;
+        color: white;
+    }
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+	body {
+		font-family: Arial, sans-serif;
+		background-color: #f4f4f4;
+		color: #333;
+		margin: 0;
+		padding: 20px;
+	}
+	.container {
+		background-color: #f4faff;
+		padding: 20px;
+		margin: auto;
+		max-width: 1500px;
+		box-shadow: 0 0 10px rgba(0,0,0,0.1);
+	}
+	h1, h2, h3 {
+		color: #2c3e50;
+	}
+	table {
+		width: 100%;
+		border-collapse: collapse;
+		margin-top: 20px;
+		overflow-x: auto;
+		display: block;
+	}
+	th, td {
+		border: 1px solid #ccc;
+		padding: 10px;
+		text-align: left;
+	}
+	th {
+		background-color: #3498db;
+		color: white;
+		padding: 10px;
+		text-align: left;
+		border: 1px solid #99ccff;
+	}
+	tr:nth-child(even) {
+		background-color: #f9f9f9;
+	}
+	select {
+		padding: 8px 12px;
+		border: 0px solid #87CEEB;
+		border-radius: 6px;
+		background-color: white;
+		color: #333;
+		font-size: 14px;
+		transition: border-color 0.3s, box-shadow 0.3s;
+	}
+	select:focus {
+		border-color: #00bfff;
+		box-shadow: 0 0 5px rgba(0, 191, 255, 0.5);
+		outline: none;
+	}
+</style></head>
+<body><div class="container">
+<h2>Run Logs</h2>
+<label for="reconciliation_dataset_code">Reconciliation Dataset</label>
+<select id="reconciliation_dataset_code"><option value="">All</option></select>
+<label for="reconciliation_dataset_name">Reconciliation Record Set:</label>
+<select id="reconciliation_dataset_name"><option value="">All</option></select>
+<label for="process_identifier">Process Identifier:</label>
+<select id="process_identifier"><option value="">All</option></select>
+<label for="trigger_id">Trigger ID:</label>
+<select id="trigger_id"><option value="">All</option></select>
+<div style="margin-top: 20px;">
+<button onclick="showSelections()" style="padding: 8px 16px; background-color: #3498db; color: white; border: none; border-radius: 4px;">Show Current Selections</button>
+</div>
+<div id="selectionDisplay" style="margin-top: 10px; padding: 10px; border: 0px solid #ccc; background-color: #f4faff;"></div><br/>
+<script>
+function showSelections() {
+  const pid = document.getElementById(''process_identifier'').value;
+  const rdc = document.getElementById(''reconciliation_dataset_code'').value;
+  const rdn = document.getElementById(''reconciliation_dataset_name'').value;
+  const tid = document.getElementById(''trigger_id'').value;
+  document.getElementById(''selectionDisplay'').innerHTML =
+    `<strong>Current Selections:</strong><br>
+     Process Identifier: ${pid}<br>
+     Reconciliation Dataset: ${rdc}<br>
+     Reconciliation Record Set: ${rdn}<br>
+     Trigger ID: ${tid}`;
+}
+</script>
+<h2>Reconciliation Logs</h2>
+<table id="table3">
+<thead></thead>
+<tbody></tbody>
+</table>
+<h2>Process Logs</h2>
+<table id="table1">
+<thead></thead>
+<tbody></tbody>
+</table>
+<h2>Event Logs</h2>
+<table id="table2">
+<thead></thead>
+<tbody></tbody>
+</table>
+<script>
+        const table1 = ', body('Read_process_logs').ResultSets.Table1,';
+        const table2 = ', body('Read_process_logs').ResultSets.Table2,';
+        const table3 = ', body('Read_process_logs').ResultSets.Table3,';
+
+        const filters = {
+            process_identifier: new Set(),
+            reconciliation_dataset_code: new Set(),
+            reconciliation_dataset_name: new Set(),
+            trigger_id: new Set()
+        };
+
+        table3.forEach(row => {
+            if (row.process_identifier !== null) filters.process_identifier.add(row.process_identifier);
+            if (row.reconciliation_dataset_code) filters.reconciliation_dataset_code.add(row.reconciliation_dataset_code);
+            if (row.reconciliation_dataset_name) filters.reconciliation_dataset_name.add(row.reconciliation_dataset_name);
+            if (row.trigger_id !== null) filters.trigger_id.add(row.trigger_id);
+        });
+
+        for (const key in filters) {
+            const select = document.getElementById(key);
+            Array.from(filters[key]).sort().forEach(val => {
+                const option = document.createElement("option");
+                option.value = val;
+                option.text = val;
+                select.appendChild(option);
+            });
+        }
+
+        function applyFilters() {
+            const pid = document.getElementById("process_identifier").value;
+            const code = document.getElementById("reconciliation_dataset_code").value;
+            const name = document.getElementById("reconciliation_dataset_name").value;
+            const trigger = document.getElementById("trigger_id").value;
+
+            const match = row =>
+                (pid === "" || row.process_identifier == pid) &&
+                (code === "" || row.reconciliation_dataset_code == code) &&
+                (name === "" || row.reconciliation_dataset_name == name) &&
+                (trigger === "" || row.trigger_id == trigger);
+
+            const filtered3 = table3.filter(match);
+            const filtered1 = table1.filter(row => filtered3.some(f => f.process_identifier == row.process_identifier));
+            const filtered2 = table2.filter(row => filtered3.some(f => f.process_identifier == row.process_identifier));
+
+            renderTable("table1", filtered1);
+            renderTable("table2", filtered2);
+            renderTable("table3", filtered3);
+        }
+
+        function renderTable(id, data) {
+            const table = document.getElementById(id);
+            const thead = table.querySelector("thead");
+            const tbody = table.querySelector("tbody");
+            thead.innerHTML = "";
+            tbody.innerHTML = "";
+
+            if (data.length === 0) return;
+
+            const headers = Object.keys(data[0]);
+            const headerRow = document.createElement("tr");
+            headers.forEach(h => {
+                const th = document.createElement("th");
+                th.textContent = h;
+                headerRow.appendChild(th);
+            });
+            thead.appendChild(headerRow);
+
+            data.forEach(row => {
+                const tr = document.createElement("tr");
+                headers.forEach(h => {
+                    const td = document.createElement("td");
+                    td.textContent = row[h];
+                    tr.appendChild(td);
+                });
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.querySelectorAll("select").forEach(sel => sel.addEventListener("change", applyFilters));
+
+        applyFilters();
+    </script>
+</div></body>
+</html>
+'))
